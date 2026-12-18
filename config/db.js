@@ -1,4 +1,3 @@
-
 const mysql = require("mysql2");
 
 const db = mysql.createConnection({
@@ -6,20 +5,23 @@ const db = mysql.createConnection({
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    port: process.env.DB_PORT || 3306,
-    ssl: false,
-    allowPublicKeyRetrieval: true,
-    enableKeepAlive: true,
-    connectTimeout: 10000
+    port: Number(process.env.DB_PORT) || 4000,
+
+    ssl: {
+        rejectUnauthorized: true,
+        minVersion: "TLSv1.2"
+    },
+
+    connectTimeout: 20000
 });
 
 db.connect((err) => {
     if (err) {
-        console.error("MySQL Connection Failed:", err.message);
+        console.error("TiDB Connection Failed:", err.message);
         return;
     }
 
-    console.log("MySQL Database Connected Successfully!");
+    console.log("TiDB Cloud Database Connected Successfully!");
 });
 
 module.exports = db;
